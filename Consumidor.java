@@ -22,21 +22,15 @@ public class Consumidor extends Thread {
 
             try {
 
-                // ==========================
-                // CONSUMIDOR ESPERANDO
-                // ==========================
+            
 
                 ventana.actualizarEstadoConsumidor(
                         id,
                         "Esperando..."
                 );
 
-                // Esperar antes de buscar
-                Thread.sleep(7000);
+                Thread.sleep(4000);
 
-                // ==========================
-                // BUSCAR PEDIDO
-                // ==========================
 
                 ventana.actualizarEstadoConsumidor(
                         id,
@@ -46,10 +40,6 @@ public class Consumidor extends Thread {
                 Pedido pedido =
                         buffer.consumir();
 
-                // ==========================
-                // PROCESANDO PEDIDO
-                // ==========================
-
                 ventana.actualizarEstadoConsumidor(
                         id,
                         "Consumió Pedido #" +
@@ -58,8 +48,7 @@ public class Consumidor extends Thread {
 
                 ventana.actualizarBuffer();
 
-                // Simular procesamiento
-                Thread.sleep(3000);
+                Thread.sleep(1800);
 
             } catch (InterruptedException e) {
 

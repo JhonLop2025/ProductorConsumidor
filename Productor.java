@@ -28,21 +28,14 @@ public class Productor extends Thread {
 
             try {
 
-                // ==========================
-                // PRODUCTOR TRABAJANDO
-                // ==========================
 
                 ventana.actualizarEstadoProductor(
                         id,
                         "Trabajando..."
                 );
 
-                // Simular tiempo de producción
-                Thread.sleep(4000);
+                Thread.sleep(5000);
 
-                // ==========================
-                // CREAR PEDIDO
-                // ==========================
 
                 int numeroPedido;
 
@@ -74,9 +67,6 @@ public class Productor extends Thread {
                                 producto
                         );
 
-                // ==========================
-                // ESPERAR ESPACIO
-                // ==========================
 
                 ventana.actualizarEstadoProductor(
                         id,
@@ -85,10 +75,7 @@ public class Productor extends Thread {
 
                 buffer.producir(pedido);
 
-                // ==========================
-                // PEDIDO PRODUCIDO
-                // ==========================
-
+        
                 ventana.actualizarEstadoProductor(
                         id,
                         "Produjo Pedido #" +

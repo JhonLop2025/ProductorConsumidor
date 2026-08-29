@@ -32,9 +32,6 @@ public class Ventana extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
-        // ==========================================
-        // PANEL PRINCIPAL
-        // ==========================================
 
         JPanel panelPrincipal = new JPanel(
                 new BorderLayout(10, 10)
@@ -46,9 +43,6 @@ public class Ventana extends JFrame {
                 )
         );
 
-        // ==========================================
-        // TÍTULO
-        // ==========================================
 
         JLabel titulo = new JLabel(
                 "SISTEMA PRODUCTOR - CONSUMIDOR",
@@ -68,17 +62,13 @@ public class Ventana extends JFrame {
                 BorderLayout.NORTH
         );
 
-        // ==========================================
-        // PANEL CENTRAL
-        // ==========================================
+
 
         JPanel panelCentro = new JPanel(
                 new BorderLayout(15, 10)
         );
 
-        // ==========================================
-        // PRODUCTOR
-        // ==========================================
+
 
         JPanel panelProductor = new JPanel(
                 new BorderLayout(5, 5)
@@ -151,9 +141,7 @@ public class Ventana extends JFrame {
                 BorderLayout.CENTER
         );
 
-        // ==========================================
-        // BUFFER
-        // ==========================================
+       
 
         JPanel panelBuffer = new JPanel(
                 new BorderLayout(10, 10)
@@ -183,7 +171,6 @@ public class Ventana extends JFrame {
                 BorderLayout.NORTH
         );
 
-        // Espacios del buffer
 
         JPanel espacios = new JPanel(
                 new GridLayout(
@@ -261,9 +248,7 @@ public class Ventana extends JFrame {
                 BorderLayout.SOUTH
         );
 
-        // ==========================================
-        // CONSUMIDOR
-        // ==========================================
+      
 
         JPanel panelConsumidor = new JPanel(
                 new BorderLayout(5, 5)
@@ -275,7 +260,6 @@ public class Ventana extends JFrame {
                 )
         );
 
-        // Imagen consumidor
 
         ImageIcon iconoConsumidor =
                 new ImageIcon("consumidor.png");
@@ -340,9 +324,7 @@ public class Ventana extends JFrame {
                 BorderLayout.CENTER
         );
 
-        // ==========================================
-        // AGREGAR PRODUCTOR - BUFFER - CONSUMIDOR
-        // ==========================================
+       
 
         panelCentro.add(
                 panelProductor,
@@ -364,10 +346,7 @@ public class Ventana extends JFrame {
                 BorderLayout.CENTER
         );
 
-        // ==========================================
-        // BOTONES
-        // ==========================================
-
+        
         JPanel panelBotones = new JPanel();
 
         iniciar = new JButton(
@@ -404,10 +383,7 @@ public class Ventana extends JFrame {
                 BorderLayout.SOUTH
         );
 
-        // ==========================================
-        // BOTÓN INICIAR
-        // ==========================================
-
+       
         iniciar.addActionListener(e -> {
 
             iniciarSistema();
@@ -416,10 +392,7 @@ public class Ventana extends JFrame {
             detener.setEnabled(true);
         });
 
-        // ==========================================
-        // BOTÓN DETENER
-        // ==========================================
-
+       
         detener.addActionListener(e -> {
 
             detenerSistema();
@@ -428,16 +401,10 @@ public class Ventana extends JFrame {
             detener.setEnabled(false);
         });
 
-        // ==========================================
-        // MOSTRAR VENTANA
-        // ==========================================
+        
 
         add(panelPrincipal);
     }
-
-    // ==========================================
-    // INICIAR SISTEMA
-    // ==========================================
 
     private void iniciarSistema() {
 
@@ -476,9 +443,7 @@ public class Ventana extends JFrame {
         consumidor2.start();
     }
 
-    // ==========================================
-    // DETENER SISTEMA
-    // ==========================================
+   
 
     private void detenerSistema() {
 
@@ -519,9 +484,7 @@ public class Ventana extends JFrame {
         );
     }
 
-    // ==========================================
-    // ACTUALIZAR BUFFER
-    // ==========================================
+    
 
     public void actualizarBuffer() {
 
@@ -599,9 +562,8 @@ public class Ventana extends JFrame {
         });
     }
 
-    // ==========================================
-    // ACTUALIZAR PRODUCTOR
-    // ==========================================
+    
+    
 
     public void actualizarEstadoProductor(
             int id,
@@ -626,9 +588,7 @@ public class Ventana extends JFrame {
         });
     }
 
-    // ==========================================
-    // ACTUALIZAR CONSUMIDOR
-    // ==========================================
+    
 
     public void actualizarEstadoConsumidor(
             int id,
