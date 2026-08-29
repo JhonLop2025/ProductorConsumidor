@@ -7,8 +7,7 @@ public class Consumidor extends Thread {
     public Consumidor(
             int id,
             Buffer buffer,
-            Ventana ventana
-    ) {
+            Ventana ventana) {
 
         this.id = id;
         this.buffer = buffer;
@@ -22,29 +21,22 @@ public class Consumidor extends Thread {
 
             try {
 
-            
-
                 ventana.actualizarEstadoConsumidor(
                         id,
-                        "Esperando..."
-                );
+                        "Esperando...");
 
                 Thread.sleep(4000);
 
-
                 ventana.actualizarEstadoConsumidor(
                         id,
-                        "Buscando pedido..."
-                );
+                        "Buscando pedido...");
 
-                Pedido pedido =
-                        buffer.consumir();
+                Pedido pedido = buffer.consumir();
 
                 ventana.actualizarEstadoConsumidor(
                         id,
                         "Consumió Pedido #" +
-                        pedido.getId()
-                );
+                                pedido.getId());
 
                 ventana.actualizarBuffer();
 
@@ -58,7 +50,6 @@ public class Consumidor extends Thread {
 
         ventana.actualizarEstadoConsumidor(
                 id,
-                "Detenido"
-        );
+                "Detenido");
     }
 }

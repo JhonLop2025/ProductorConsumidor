@@ -5,30 +5,25 @@ import java.util.concurrent.locks.ReentrantLock;
 
 public class Buffer {
 
-    
-    private final int capacidad = 5;
-
+    private final int capacidad;
 
     private final Queue<Pedido> cola = new LinkedList<>();
 
-    
-    private final Semaphore espaciosDisponibles =
-            new Semaphore(capacidad);
+    private final Semaphore espaciosDisponibles;
 
-    
-    private final Semaphore elementosDisponibles =
-            new Semaphore(0);
+    private final Semaphore elementosDisponibles = new Semaphore(0);
 
- 
-    private final ReentrantLock mutex =
-            new ReentrantLock();
+    private final ReentrantLock mutex = new ReentrantLock();
 
+    public Buffer(int capacidad) {
+        this.capacidad = capacidad;
 
-    
+        espaciosDisponibles = new Semaphore(capacidad);
+    }
+
     public void producir(Pedido pedido)
             throws InterruptedException {
 
-    
         espaciosDisponibles.acquire();
 
         mutex.lock();
@@ -42,10 +37,8 @@ public class Buffer {
             mutex.unlock();
         }
 
-    
         elementosDisponibles.release();
     }
-
 
     public Pedido consumir()
             throws InterruptedException {
@@ -84,7 +77,6 @@ public class Buffer {
             mutex.unlock();
         }
     }
-
 
     public Pedido getPedido(int posicion) {
 
